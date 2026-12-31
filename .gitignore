@@ -28,6 +28,8 @@ tmp-a.pdf
 tmp-b.pdf
 tmp.png
 tmp-fixtures-b64.json
+.qa-fixtures/
 .pages-manifest.json
 .pages-manifest.b64
+.pages-manifest.deploy.json
 scripts/mcp-deploy-code.js

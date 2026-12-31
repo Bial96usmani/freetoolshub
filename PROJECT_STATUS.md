@@ -1,124 +1,178 @@
 # FreeToolsHub — Project Status
 
-**Last updated:** 2026-01-01 04:35 (UTC+5)
+**Last updated:** 2026-01-01 04:45 (UTC+5)
 
 ## Live site (verified)
 
 | Item | Value |
 |------|--------|
 | **Production URL** | https://freetoolshub-442.pages.dev |
-| **HTTP check** | `200 OK` on `/` (curl verified after this redeploy) |
 | **Cloudflare project** | `freetoolshub` (account `37d146266b5f4e2de8d65cb313d75828`) |
-| **Pages subdomain** | Cloudflare assigned `freetoolshub-442` (not bare `freetoolshub.pages.dev`) |
-| **Production deployment id** | `85569e3f-d367-4568-bf2a-1a930b146262` |
-| **Deployment URL** | https://85569e3f.freetoolshub-442.pages.dev |
-| **Environment** | `production` |
+| **Pages subdomain** | Cloudflare assigned `freetoolshub-442` |
+| **Latest verified production deployment** | `85569e3f-d367-4568-bf2a-1a930b146262` |
 | **robots.txt** | `Sitemap: https://freetoolshub-442.pages.dev/sitemap-index.xml` |
+| **This run redeploy** | Not needed — no tool-source or `githubUrl` change |
 
-`astro.config.mjs` and `src/data/site.ts` use `https://freetoolshub-442.pages.dev` so canonicals and sitemap match the live host.
+## Functional tests — all 20 tools (2026-01-01)
 
-### Post-redeploy HTTP checks (2026-01-01 04:35 UTC+5)
+Commands: `npm test` (21/21), `npm run build` (35 pages), `npm run qa` (integration + dist SEO + `scripts/qa-functional.mjs` 30/30).
 
-| URL | Result |
+Browser UI checks used local `dist/` in headless Chrome. Each file tool produced a real download that was inspected (JPEG magic bytes, dimensions, PDF page counts, ZIP entries).
+
+| # | Tool | Result | Evidence |
+|---|------|--------|----------|
+| 1 | HEIC to JPG | **PASS** | Real HEIC fixture (`ftyp` / `heic`, libheif `example.heic`) converted in Chrome to JPEG, 1280×854, 427153 bytes |
+| 2 | Temperature Converter | **PASS** | 100°C → 212°F |
+| 3 | YAML to JSON / JSON to YAML | **PASS** | Both directions converted in the UI |
+| 4 | CSV to JSON / JSON to CSV | **PASS** | Both directions converted in the UI |
+| 5 | Unix Timestamp Converter | **PASS** | Unix `0` seconds → `1970-01-01` |
+| 6 | Base64 Encoder / Decoder | **PASS** | `Privacy first` round-trip |
+| 7 | JSON Diff / Compare | **PASS** | Reported changed `b` and added `c` |
+| 8 | XML Formatter | **PASS** | Pretty-print and minify |
+| 9 | Case Converter | **PASS** | `hello world` → camel `helloWorld`, snake `hello_world` |
+| 10 | UUID Generator | **PASS** | 5 UUID v4 values |
+| 11 | Word and Character Counter | **PASS** | 4 words, 29 characters |
+| 12 | JSON Formatter and Validator | **PASS** | Formatted valid JSON; rejected `{` |
+| 13 | Image Compressor | **PASS** | JPEG output 96×64. Tiny fixture (305 B) did not shrink at quality 0.5; UI reported that honestly |
+| 14 | Image Resizer | **PASS** | PNG resized to 48×24 |
+| 15 | Image Format Converter | **PASS** | PNG → WebP 96×64, 574 bytes |
+| 16 | Merge PDF | **PASS** | 2 files → 3 pages |
+| 17 | Split PDF | **PASS** | Extracted page 1; split-all ZIP contained 2 PDFs |
+| 18 | Password Generator | **PASS** | 20-character password and 4-word passphrase |
+| 19 | Color Converter and Contrast Checker | **PASS** | `#000000` / `rgb(0, 0, 0)`; contrast `21.00:1` AAA pass |
+| 20 | EXIF Viewer and Stripper | **PASS** | JPEG fixture with Copyright/Software viewed; stripped download no longer contained those tags |
+
+**Bugs fixed this run:** none in tool source. All 20 tools worked.
+
+**QA harness added:** expanded Vitest coverage, `scripts/qa-functional.mjs`, `npm run qa` now runs the functional suite.
+
+## Production HTTP checks (2026-01-01 04:44 UTC+5)
+
+All requested URLs used trailing slashes where applicable.
+
+| URL | Status |
 |-----|--------|
-| https://freetoolshub-442.pages.dev/ | `200 OK`; homepage contains FreeToolsHub |
-| https://freetoolshub-442.pages.dev/robots.txt | `200 OK`; Sitemap host is `freetoolshub-442.pages.dev` |
-| https://freetoolshub-442.pages.dev/tools/json-formatter/ | `200 OK`; JSON Formatter page |
-| https://freetoolshub-442.pages.dev/sitemap-index.xml | `200 OK`; points at `sitemap-0.xml` on the same host |
-
-## Build & QA
-
-| Check | Result |
-|-------|--------|
-| `npm test` | 8/8 passing |
-| `npm run build` | 35 static pages |
-| `npm run qa` | PDF merge/split logic OK; dist SEO shell OK for 20 tools |
-| Browser QA (earlier session) | Text, dev, converter, and core image tools exercised interactively |
-| Node QA (this session) | Merge PDF (3 pages from 2 fixtures), split extract + ZIP, PNG magic bytes |
-
-**Note:** HEIC and full EXIF flows depend on real camera files in the browser; no automated HEIC fixture in CI.
+| https://freetoolshub-442.pages.dev/ | 200 (contains FreeToolsHub) |
+| https://freetoolshub-442.pages.dev/tools/ | 200 |
+| https://freetoolshub-442.pages.dev/tools/heic-to-jpg/ | 200 |
+| https://freetoolshub-442.pages.dev/tools/temperature-converter/ | 200 |
+| https://freetoolshub-442.pages.dev/tools/yaml-json/ | 200 |
+| https://freetoolshub-442.pages.dev/tools/csv-json/ | 200 |
+| https://freetoolshub-442.pages.dev/tools/unix-timestamp/ | 200 |
+| https://freetoolshub-442.pages.dev/tools/base64/ | 200 |
+| https://freetoolshub-442.pages.dev/tools/json-diff/ | 200 |
+| https://freetoolshub-442.pages.dev/tools/xml-formatter/ | 200 |
+| https://freetoolshub-442.pages.dev/tools/case-converter/ | 200 |
+| https://freetoolshub-442.pages.dev/tools/uuid-generator/ | 200 |
+| https://freetoolshub-442.pages.dev/tools/word-counter/ | 200 |
+| https://freetoolshub-442.pages.dev/tools/json-formatter/ | 200 |
+| https://freetoolshub-442.pages.dev/tools/image-compressor/ | 200 |
+| https://freetoolshub-442.pages.dev/tools/image-resizer/ | 200 |
+| https://freetoolshub-442.pages.dev/tools/image-format-converter/ | 200 |
+| https://freetoolshub-442.pages.dev/tools/merge-pdf/ | 200 |
+| https://freetoolshub-442.pages.dev/tools/split-pdf/ | 200 |
+| https://freetoolshub-442.pages.dev/tools/password-generator/ | 200 |
+| https://freetoolshub-442.pages.dev/tools/color-converter/ | 200 |
+| https://freetoolshub-442.pages.dev/tools/exif-viewer/ | 200 |
+| https://freetoolshub-442.pages.dev/about/ | 200 |
+| https://freetoolshub-442.pages.dev/contact/ | 200 |
+| https://freetoolshub-442.pages.dev/privacy/ | 200 |
+| https://freetoolshub-442.pages.dev/terms/ | 200 |
+| https://freetoolshub-442.pages.dev/cookies/ | 200 |
+| https://freetoolshub-442.pages.dev/robots.txt | 200; Sitemap host is `freetoolshub-442.pages.dev` |
+| https://freetoolshub-442.pages.dev/sitemap-index.xml | 200; points at `https://freetoolshub-442.pages.dev/sitemap-0.xml` |
+| https://freetoolshub-442.pages.dev/sitemap-0.xml | 200 |
 
 ## Repository
 
 | Item | Status |
 |------|--------|
-| Git | Initialized, initial commit on `master` |
-| Local git identity | `viziblexonline` / `viziblexonline@users.noreply.github.com` (repo-local only) |
-| GitHub remote | **Not created** — `gh` CLI not installed; no credentials in shell |
-| `githubUrl` in `site.ts` | Empty until GitHub repo exists |
+| Git | `master` at `02aa1ea` |
+| Local git identity | `viziblexonline` / `viziblexonline@users.noreply.github.com` (repo-local) |
+| GitHub CLI | Installed this run (`gh` 2.108.0) |
+| GitHub auth | **Missing** — `gh auth status`: not logged into any GitHub hosts; no remotes; `GH_TOKEN` / `GITHUB_TOKEN` unset |
+| GitHub remote | **Not created** — stopped at auth as required |
+| `githubUrl` in `site.ts` | Empty until a real repo URL exists |
+
+Untracked leftover (do not commit): `.pages-manifest.deploy.json`.
+
+Local files from this verification run that are not yet on `master`: tests, QA script, `.gitignore`, `package.json`, this status file, `README.md`. They were not committed because no tool bug-fix commit was required and GitHub push could not proceed without auth.
+
+## GitHub — exact remaining steps (auth missing)
+
+Do **not** invent a repository URL. After you sign in, create the public repo and push `master`.
+
+1. Open a terminal in `C:\Users\fattani computer\Documents\FreeToolsHub`.
+2. Sign in (browser):
+
+```powershell
+gh auth login --hostname github.com --git-protocol https --web
+gh auth status
+```
+
+3. Create a public repo named `freetoolshub` if available, otherwise the closest available name, and push existing `master` (no force-push):
+
+```powershell
+gh repo create freetoolshub --public --source=. --remote=origin --push
+```
+
+If that name is taken:
+
+```powershell
+gh repo create freetoolshub-site --public --source=. --remote=origin --push
+```
+
+Or create it in the browser at https://github.com/new (Public, no README/license so history stays linear), then:
+
+```powershell
+git remote add origin https://github.com/<your-github-username>/<actual-repo-name>.git
+git push -u origin master
+```
+
+4. Confirm the real URL with `gh repo view --json url -q .url` or by opening the GitHub page.
+5. Only after that URL is real: set `githubUrl` in `src/data/site.ts`, run `npm run build`, and redeploy the existing Cloudflare Pages project `freetoolshub`.
+
+## Search Console and Bing — instructions only (not submitted)
+
+These accounts were **not** opened, verified, or submitted in this run.
+
+Property / site to add: **URL-prefix** `https://freetoolshub-442.pages.dev`
+
+Sitemap URL: `https://freetoolshub-442.pages.dev/sitemap-index.xml`
+
+### Google Search Console
+
+1. Open https://search.google.com/search-console
+2. Add property → **URL prefix** → `https://freetoolshub-442.pages.dev`
+3. Verify ownership with a method you control (HTML file upload to the Pages project, or HTML meta tag). DNS verification needs a custom domain; this site currently uses the `pages.dev` host.
+4. After verification: **Sitemaps** → enter `sitemap-index.xml` → Submit. Full sitemap URL: `https://freetoolshub-442.pages.dev/sitemap-index.xml`
+5. Optional: URL Inspection on `https://freetoolshub-442.pages.dev/` and request indexing.
+
+### Bing Webmaster Tools
+
+1. Open https://www.bing.com/webmasters
+2. Add the site `https://freetoolshub-442.pages.dev` (URL-prefix / full URL, not a custom domain).
+3. You can import from Google Search Console after Google verification, or verify with Bing’s XML/meta/CNAME options.
+4. **Sitemaps** → Submit `https://freetoolshub-442.pages.dev/sitemap-index.xml`
+
+`robots.txt` already advertises that sitemap.
 
 ## Monetization
 
-- `SITE.adsEnabled = false` — ad slots reserved but hidden
-- `public/ads.txt` — placeholder comment only
-- **Do not apply for AdSense** until user authorizes
+- `SITE.adsEnabled = false`
+- **Do not apply for AdSense** until you authorize it
 
-## Deployment
+## Remaining manual actions
 
-### Redeploy result (this run)
-
-Production redeploy succeeded on the existing free Cloudflare Pages project. Live `robots.txt` now uses the assigned Pages host.
-
-### Cloudflare resource log
-
-**Already existed before this run (not created now):**
-
-- Pages project `freetoolshub`
-- Account `37d146266b5f4e2de8d65cb313d75828`
-- Assigned subdomain `freetoolshub-442.pages.dev`
-- Prior production deployments, including `b6504d87-0cc2-4e3c-bb8d-d113ad1131b0`
-- Direct Upload assets for the current `dist/` (113 files; local hashes matched `.pages-manifest.json`)
-
-**Created or modified in this run:**
-
-- New production deployment `85569e3f-d367-4568-bf2a-1a930b146262` on Pages project `freetoolshub`
-- Environment: `production`
-- Deployment URL: https://85569e3f.freetoolshub-442.pages.dev
-- Canonical production alias remains https://freetoolshub-442.pages.dev
-- Attached current `dist/_headers` and `dist/_redirects` with the Direct Upload manifest
-
-**Not changed in this run:**
-
-- DNS records
-- Billing / account settings
-- Custom domains (none added; bare `freetoolshub.pages.dev` was not requested)
-- Workers
-- Paid products or paid resources
-- AdSense
-- Pages project creation (existing `freetoolshub` reused)
-- Asset re-upload (113 current hashes already present)
-
-### What was done earlier
-
-1. Cloudflare Pages project **created** via authenticated Cloudflare plugin API.
-2. `dist/` uploaded with `scripts/pages-direct-upload.mjs` + upload JWT from API.
-3. Earlier production deployments created via Cloudflare plugin API.
-
-### Wrangler (optional, for future deploys)
-
-Wrangler is **not** logged in on this machine (`CLOUDFLARE_API_TOKEN` unset). For CLI deploys:
-
-1. Create API token with **Cloudflare Pages — Edit**.
-2. `set CLOUDFLARE_API_TOKEN=...` and `set CLOUDFLARE_ACCOUNT_ID=37d146266b5f4e2de8d65cb313d75828`
-3. `npm run build`
-4. Get upload JWT: `GET .../pages/projects/freetoolshub/upload-token`
-5. `node scripts/pages-direct-upload.mjs --jwt "<token>"`
-6. `node scripts/gen-mcp-deploy.mjs` then create deployment (API token or Cloudflare plugin `execute` with `mcp-deploy-code.js`)
-
-Or: `npx wrangler pages deploy dist --project-name freetoolshub` after token/login.
-
-## Remaining manual actions (user)
-
-1. **GitHub:** Create repo (e.g. `viziblexonline/freetoolshub`), push `master`/`main`, set `githubUrl` in `src/data/site.ts`, optional `contactEmail`.
-2. **Optional:** Install [GitHub CLI](https://cli.github.com/) for future automation.
-3. **Optional:** `npx wrangler login` or API token for one-command redeploys without Cursor Cloudflare plugin.
-4. **Search Console / Bing:** Verify `https://freetoolshub-442.pages.dev`, submit `sitemap-index.xml`.
-5. **AdSense:** Only after you approve — enable `adsEnabled`, fill `ads.txt`, add publisher ID.
-6. **Custom subdomain:** Bare `freetoolshub.pages.dev` was unavailable; rename project in dashboard only if Cloudflare offers it, or add a custom domain later.
+1. **GitHub auth + repo:** follow the exact commands above. Then set `githubUrl`, rebuild, redeploy Pages project `freetoolshub`.
+2. **Search Console / Bing:** follow the sitemap instructions above. Do this yourself; this run did not submit.
+3. **Optional:** commit the local QA/docs updates after you decide they should go on `master`.
+4. **AdSense:** only after you approve.
+5. **Custom domain / bare `freetoolshub.pages.dev`:** not changed this run.
 
 ## Progress log
 
 - 2026-01-01 — Full site built (20 tools), tests green
 - 2026-01-01 — Cloudflare project + production deploy; live URL verified
-- 2026-01-01 — `PROJECT_STATUS.md`, `README.md`, git init, QA scripts added
 - 2026-01-01 — Production redeploy `85569e3f-d367-4568-bf2a-1a930b146262`; live robots sitemap host verified
+- 2026-01-01 — All 20 tools functionally tested, including real HEIC conversion and EXIF strip; production HTTP 200s recorded; GitHub CLI installed; GitHub create/push blocked on missing auth; Search Console/Bing instructions written, not submitted

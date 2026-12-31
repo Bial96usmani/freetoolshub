@@ -23,11 +23,10 @@ npm run build        # output to dist/
 npm run preview      # serve dist/
 ```
 
-Optional integration checks (PDF merge/split logic, dist SEO shell):
+Integration and functional checks (all 20 tools, dist SEO shell):
 
 ```bash
-node scripts/qa-integration.mjs
-node scripts/check-dist.mjs
+npm run qa
 ```
 
 ## Project layout
@@ -60,20 +59,28 @@ npx wrangler pages deploy dist --project-name freetoolshub
 
 ## GitHub
 
-`gh` is not required. Create a repository on GitHub, then:
+GitHub CLI is installed on the launch machine, but no GitHub login is present yet. After you authenticate, create the public repo and push `master`. Do not invent a URL.
 
-```bash
-git init
-git config user.name "Your Name"
-git config user.email "you@example.com"
-git add .
-git commit -m "Initial FreeToolsHub site"
-git branch -M main
-git remote add origin https://github.com/YOUR_USER/freetoolshub.git
-git push -u origin main
+```powershell
+gh auth login --hostname github.com --git-protocol https --web
+gh auth status
+gh repo create freetoolshub --public --source=. --remote=origin --push
 ```
 
-Update `src/data/site.ts` with `githubUrl` after the repo exists.
+If the name `freetoolshub` is taken, use the closest available name. Then set `githubUrl` in `src/data/site.ts` only after the real repository URL exists, rebuild, and redeploy.
+
+## Search Console and Bing (manual)
+
+Do not treat this as already submitted. Add a **URL-prefix** property for:
+
+`https://freetoolshub-442.pages.dev`
+
+Then submit this sitemap:
+
+`https://freetoolshub-442.pages.dev/sitemap-index.xml`
+
+- Google: https://search.google.com/search-console → Add property → URL prefix → verify → Sitemaps → submit `sitemap-index.xml`
+- Bing: https://www.bing.com/webmasters → Add site → verify (or import from Search Console) → Sitemaps → submit the same sitemap URL
 
 ## Google AdSense
 
