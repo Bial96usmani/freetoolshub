@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+import { CATEGORIES, TOOLS } from '../data/tools';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE.name,
+  url: SITE.url,
+  description: SITE.description,
+};
+---
+<BaseLayout title="FreeToolsHub — Private tools that finish the job" description={SITE.description} canonicalPath="/" jsonLd={jsonLd}>
+  <section class="wrap hero">
+    <div class="kicker">Free online utilities</div>
+    <h1>{SITE.tagline}</h1>
+    <p class="lede">Convert, count, format, and prepare files in your browser. FreeToolsHub is built for everyday work: no account, no upload, and no watermark.</p>
+    <p><a class="btn" href="/tools">Browse all 20 tools</a></p>
+  </section>
+  <section class="wrap section">
+    <div class="section-head"><h2>Popular tools</h2><a href="/tools">View all</a></div>
+    <div class="grid">
+      {TOOLS.slice(0, 6).map((tool) => (
+        <a class="tool-card" href={`/tools/${tool.slug}`}>
+          <div class="chip">{CATEGORIES[tool.category].name}</div>
+          <strong>{tool.name}</strong>
+          <span>{tool.short}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+  <section class="wrap section">
+    <div class="section-head"><h2>Browse by category</h2></div>
+    <div class="grid">
+      {Object.entries(CATEGORIES).map(([id, category]) => (
+        <a class="tool-card" href={`/category/${id}`}>
+          <strong>{category.name}</strong>
+          <span>{category.description}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+  <section class="wrap section">
+    <div class="notice">Every tool on this site is free to use. Processing stays on your device wherever the browser can do the work.</div>
+  </section>
+</BaseLayout>

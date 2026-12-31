@@ -1,0 +1,15 @@
+---
+import { SITE } from '../data/site';
+
+interface Props {
+  slotId: string;
+}
+const { slotId } = Astro.props;
+---
+{SITE.adsEnabled ? (
+  <aside class="ad-slot" data-enabled="true" data-ad-slot={slotId} aria-label="Advertisement">
+    <!-- AdSense unit is injected only after ads are enabled and approved. -->
+  </aside>
+) : (
+  <aside class="ad-slot" data-enabled="false" data-ad-slot={slotId} hidden></aside>
+)}

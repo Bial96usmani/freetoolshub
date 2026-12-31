@@ -1,0 +1,347 @@
+---
+interface Props { slug: string }
+const { slug } = Astro.props;
+---
+<div class="panel workspace" data-tool={slug}>
+  {slug === 'word-counter' && (
+    <div class="stack">
+      <label for="wc-input">Text</label>
+      <textarea id="wc-input" placeholder="Paste or type text here"></textarea>
+      <div class="stats">
+        <div class="stat"><b id="wc-words">0</b>Words</div>
+        <div class="stat"><b id="wc-chars">0</b>Characters</div>
+        <div class="stat"><b id="wc-chars-ns">0</b>No spaces</div>
+        <div class="stat"><b id="wc-sentences">0</b>Sentences</div>
+        <div class="stat"><b id="wc-paragraphs">0</b>Paragraphs</div>
+        <div class="stat"><b id="wc-lines">0</b>Lines</div>
+        <div class="stat"><b id="wc-read">0 min</b>Reading time</div>
+        <div class="stat"><b id="wc-speak">0 min</b>Speaking time</div>
+      </div>
+    </div>
+  )}
+
+  {slug === 'case-converter' && (
+    <div class="stack">
+      <label for="case-input">Text</label>
+      <textarea id="case-input" placeholder="Paste text to convert"></textarea>
+      {['upper','lower','title','sentence','camel','pascal','snake','kebab','constant'].map((key) => (
+        <div>
+          <div class="row" style="justify-content:space-between">
+            <label for={`case-${key}`}>{key}</label>
+            <button class="btn secondary" type="button" data-copy={`case-${key}`}>Copy</button>
+          </div>
+          <textarea id={`case-${key}`} readonly></textarea>
+        </div>
+      ))}
+    </div>
+  )}
+
+  {slug === 'temperature-converter' && (
+    <div class="stack">
+      <div class="grid-2">
+        <div><label for="temp-C">Celsius</label><input id="temp-C" type="number" step="any" value="0" /></div>
+        <div><label for="temp-F">Fahrenheit</label><input id="temp-F" type="number" step="any" /></div>
+        <div><label for="temp-K">Kelvin</label><input id="temp-K" type="number" step="any" /></div>
+        <div><label for="temp-R">Rankine</label><input id="temp-R" type="number" step="any" /></div>
+      </div>
+      <div class="row">
+        <button class="btn secondary" type="button" data-temp="0">0°C freezing</button>
+        <button class="btn secondary" type="button" data-temp="20">20°C room</button>
+        <button class="btn secondary" type="button" data-temp="37">37°C body</button>
+        <button class="btn secondary" type="button" data-temp="100">100°C boiling</button>
+      </div>
+      <p id="status" class="status"></p>
+    </div>
+  )}
+
+  {slug === 'json-formatter' && (
+    <div class="stack">
+      <div class="row">
+        <label for="json-file">Open file</label>
+        <input id="json-file" type="file" accept=".json,application/json,text/plain" />
+        <label for="json-indent">Indent</label>
+        <select id="json-indent"><option value="2">2 spaces</option><option value="4">4 spaces</option><option value="tab">Tab</option></select>
+      </div>
+      <div class="grid-2">
+        <div><label for="json-input">Input</label><textarea id="json-input" placeholder='{"hello":"world"}'></textarea></div>
+        <div><label for="json-output">Output</label><textarea id="json-output" readonly></textarea></div>
+      </div>
+      <div class="row">
+        <button class="btn" id="json-format" type="button">Format</button>
+        <button class="btn secondary" id="json-minify" type="button">Minify</button>
+        <button class="btn secondary" id="json-copy" type="button">Copy</button>
+        <button class="btn secondary" id="json-download" type="button">Download</button>
+      </div>
+      <pre id="json-tree" class="help"></pre>
+      <p id="status" class="status"></p>
+    </div>
+  )}
+
+  {slug === 'json-diff' && (
+    <div class="stack">
+      <div class="grid-2">
+        <div><label for="diff-left">Left JSON</label><textarea id="diff-left"></textarea></div>
+        <div><label for="diff-right">Right JSON</label><textarea id="diff-right"></textarea></div>
+      </div>
+      <div class="row">
+        <button class="btn" id="diff-run" type="button">Compare</button>
+        <button class="btn secondary" id="diff-copy" type="button">Copy report</button>
+      </div>
+      <textarea id="diff-output" readonly></textarea>
+      <p id="status" class="status"></p>
+    </div>
+  )}
+
+  {slug === 'yaml-json' && (
+    <div class="stack">
+      <div class="row">
+        <select id="yj-dir"><option value="yaml-json">YAML to JSON</option><option value="json-yaml">JSON to YAML</option></select>
+        <input id="yj-file" type="file" />
+      </div>
+      <div class="grid-2">
+        <textarea id="yj-input" placeholder="Paste YAML or JSON"></textarea>
+        <textarea id="yj-output" readonly></textarea>
+      </div>
+      <div class="row">
+        <button class="btn" id="yj-convert" type="button">Convert</button>
+        <button class="btn secondary" id="yj-copy" type="button">Copy</button>
+        <button class="btn secondary" id="yj-download" type="button">Download</button>
+      </div>
+      <p id="status" class="status"></p>
+    </div>
+  )}
+
+  {slug === 'csv-json' && (
+    <div class="stack">
+      <div class="row">
+        <select id="cj-dir"><option value="csv-json">CSV to JSON</option><option value="json-csv">JSON to CSV</option></select>
+        <select id="cj-delim"><option value=",">Comma</option><option value=";">Semicolon</option><option value="	">Tab</option><option value="|">Pipe</option></select>
+        <label><input id="cj-header" type="checkbox" checked /> First row is header</label>
+        <input id="cj-file" type="file" />
+      </div>
+      <div class="grid-2">
+        <textarea id="cj-input"></textarea>
+        <textarea id="cj-output" readonly></textarea>
+      </div>
+      <div class="row">
+        <button class="btn" id="cj-convert" type="button">Convert</button>
+        <button class="btn secondary" id="cj-copy" type="button">Copy</button>
+        <button class="btn secondary" id="cj-download" type="button">Download</button>
+      </div>
+      <p id="status" class="status"></p>
+    </div>
+  )}
+
+  {slug === 'base64' && (
+    <div class="stack">
+      <div class="row">
+        <select id="b64-mode"><option value="encode">Encode</option><option value="decode">Decode</option></select>
+        <label><input id="b64-url" type="checkbox" /> URL-safe</label>
+        <input id="b64-file" type="file" />
+      </div>
+      <div class="grid-2">
+        <textarea id="b64-input"></textarea>
+        <textarea id="b64-output" readonly></textarea>
+      </div>
+      <div class="row">
+        <button class="btn" id="b64-run" type="button">Convert</button>
+        <button class="btn secondary" id="b64-copy" type="button">Copy</button>
+        <button class="btn secondary" id="b64-download" type="button">Download text</button>
+        <button class="btn secondary" id="b64-decode-file" type="button">Download decoded file</button>
+      </div>
+      <p id="status" class="status"></p>
+    </div>
+  )}
+
+  {slug === 'unix-timestamp' && (
+    <div class="stack">
+      <p class="help">Current time: <strong id="ts-now"></strong></p>
+      <div class="row">
+        <input id="ts-input" type="text" placeholder="Unix timestamp" />
+        <select id="ts-unit"><option value="auto">Auto</option><option value="s">Seconds</option><option value="ms">Milliseconds</option></select>
+        <button class="btn" id="ts-convert" type="button">Convert timestamp</button>
+        <button class="btn secondary" id="ts-now-btn" type="button">Use now</button>
+      </div>
+      <div class="row">
+        <input id="ts-date" type="datetime-local" />
+        <button class="btn" id="ts-date-btn" type="button">Convert date</button>
+      </div>
+      <div class="grid-2">
+        <div><label for="ts-seconds">Seconds</label><input id="ts-seconds" type="text" readonly /></div>
+        <div><label for="ts-ms">Milliseconds</label><input id="ts-ms" type="text" readonly /></div>
+      </div>
+      <div class="table-wrap"><table><tbody id="ts-report"></tbody></table></div>
+      <button class="btn secondary" id="ts-copy" type="button">Copy report</button>
+      <p id="status" class="status"></p>
+    </div>
+  )}
+
+  {slug === 'xml-formatter' && (
+    <div class="stack">
+      <input id="xml-file" type="file" accept=".xml,text/xml,application/xml" />
+      <div class="grid-2">
+        <textarea id="xml-input"></textarea>
+        <textarea id="xml-output" readonly></textarea>
+      </div>
+      <div class="row">
+        <button class="btn" id="xml-format" type="button">Format</button>
+        <button class="btn secondary" id="xml-minify" type="button">Minify</button>
+        <button class="btn secondary" id="xml-copy" type="button">Copy</button>
+        <button class="btn secondary" id="xml-download" type="button">Download</button>
+      </div>
+      <p id="status" class="status"></p>
+    </div>
+  )}
+
+  {slug === 'uuid-generator' && (
+    <div class="stack">
+      <div class="row">
+        <select id="uuid-version"><option value="4">UUID v4</option><option value="7">UUID v7</option></select>
+        <input id="uuid-count" type="number" min="1" max="1000" value="5" />
+        <label><input id="uuid-upper" type="checkbox" /> Uppercase</label>
+      </div>
+      <textarea id="uuid-output" readonly></textarea>
+      <div class="row">
+        <button class="btn" id="uuid-generate" type="button">Generate</button>
+        <button class="btn secondary" id="uuid-copy" type="button">Copy</button>
+        <button class="btn secondary" id="uuid-download" type="button">Download</button>
+      </div>
+      <p id="status" class="status"></p>
+    </div>
+  )}
+
+  {slug === 'password-generator' && (
+    <div class="stack">
+      <div class="row">
+        <select id="pw-mode"><option value="password">Password</option><option value="passphrase">Passphrase</option></select>
+        <label>Length <input id="pw-length" type="number" min="4" max="128" value="16" /></label>
+        <label>Words <input id="pw-words" type="number" min="3" max="12" value="5" /></label>
+        <label>Separator <input id="pw-sep" type="text" value="-" /></label>
+      </div>
+      <div class="row">
+        <label><input id="pw-lower" type="checkbox" checked /> Lowercase</label>
+        <label><input id="pw-upper" type="checkbox" checked /> Uppercase</label>
+        <label><input id="pw-digits" type="checkbox" checked /> Digits</label>
+        <label><input id="pw-symbols" type="checkbox" checked /> Symbols</label>
+        <label><input id="pw-ambig" type="checkbox" /> Exclude ambiguous</label>
+      </div>
+      <input id="pw-output" type="text" readonly />
+      <p id="pw-strength" class="help"></p>
+      <div class="row">
+        <button class="btn" id="pw-generate" type="button">Generate</button>
+        <button class="btn secondary" id="pw-copy" type="button">Copy</button>
+      </div>
+    </div>
+  )}
+
+  {slug === 'color-converter' && (
+    <div class="stack">
+      <div class="row">
+        <input id="color-input" type="text" value="#0F6E6B" />
+        <input id="color-picker" type="color" value="#0f6e6b" />
+        <button class="btn" id="color-convert" type="button">Convert</button>
+      </div>
+      <div id="color-swatch" class="swatch"></div>
+      <div class="grid-2">
+        <div><label for="color-hex">HEX</label><div class="row"><input id="color-hex" readonly /><button class="btn secondary" type="button" data-copy-value="color-hex">Copy</button></div></div>
+        <div><label for="color-rgb">RGB</label><div class="row"><input id="color-rgb" readonly /><button class="btn secondary" type="button" data-copy-value="color-rgb">Copy</button></div></div>
+        <div><label for="color-hsl">HSL</label><div class="row"><input id="color-hsl" readonly /><button class="btn secondary" type="button" data-copy-value="color-hsl">Copy</button></div></div>
+      </div>
+      <h2>Contrast checker</h2>
+      <div class="grid-2">
+        <div><label for="contrast-fg">Text</label><input id="contrast-fg" value="#1A1916" /></div>
+        <div><label for="contrast-bg">Background</label><input id="contrast-bg" value="#F6F4EF" /></div>
+      </div>
+      <button class="btn secondary" id="contrast-check" type="button">Check contrast</button>
+      <div id="contrast-preview" class="panel">The quick brown fox jumps over the lazy dog.</div>
+      <p id="contrast-result" class="help"></p>
+      <p id="status" class="status"></p>
+    </div>
+  )}
+
+  {(slug === 'image-compressor' || slug === 'image-resizer' || slug === 'exif-viewer' || slug === 'heic-to-jpg' || slug === 'image-format-converter' || slug === 'merge-pdf' || slug === 'split-pdf') && (
+    <div class="stack">
+      <div class="drop" id="drop">
+        <p>Drop files here or choose them from your device.</p>
+        <input id="file" type="file" multiple={slug === 'heic-to-jpg' || slug === 'image-format-converter' || slug === 'merge-pdf'} accept={
+          slug === 'heic-to-jpg' ? '.heic,.heif,image/heic,image/heif' :
+          slug === 'merge-pdf' || slug === 'split-pdf' ? 'application/pdf,.pdf' :
+          slug === 'exif-viewer' ? 'image/*,.heic,.heif' :
+          'image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp'
+        } />
+      </div>
+      <div id="file-list" class="file-list"></div>
+      {(slug === 'image-compressor' || slug === 'image-resizer' || slug === 'exif-viewer') && (
+        <img id="img-preview" class="preview" alt="Preview" />
+      )}
+      {slug === 'image-compressor' && (
+        <>
+          <div class="grid-2">
+            <div><label for="quality">Quality</label><input id="quality" type="range" min="0.4" max="0.95" step="0.01" value="0.72" /></div>
+            <div><label for="max-side">Max longest side (optional)</label><input id="max-side" type="number" min="0" placeholder="e.g. 1920" /></div>
+          </div>
+          <label for="out-type">Output format</label>
+          <select id="out-type"><option value="image/jpeg">JPEG</option><option value="image/webp">WebP</option><option value="image/png">PNG</option></select>
+          <div class="row"><button class="btn" id="compress" type="button">Compress</button><button class="btn secondary" id="download" type="button">Download</button></div>
+        </>
+      )}
+      {slug === 'image-resizer' && (
+        <>
+          <div class="grid-2">
+            <div><label for="width">Width</label><input id="width" type="number" min="1" /></div>
+            <div><label for="height">Height</label><input id="height" type="number" min="1" /></div>
+            <div><label for="percent">Or percent</label><input id="percent" type="number" min="1" max="400" placeholder="100" /></div>
+            <label><input id="lock" type="checkbox" checked /> Lock aspect ratio</label>
+          </div>
+          <div class="row">
+            <button class="btn secondary" type="button" data-width="800">800 px</button>
+            <button class="btn secondary" type="button" data-width="1200">1200 px</button>
+            <button class="btn secondary" type="button" data-width="1920">1920 px</button>
+          </div>
+          <select id="out-type"><option value="image/png">PNG</option><option value="image/jpeg">JPEG</option><option value="image/webp">WebP</option></select>
+          <div class="row"><button class="btn" id="resize" type="button">Resize</button><button class="btn secondary" id="download" type="button">Download</button></div>
+        </>
+      )}
+      {slug === 'image-format-converter' && (
+        <>
+          <div class="grid-2">
+            <div><label for="out-type">Convert to</label><select id="out-type"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></div>
+            <div><label for="quality">Quality</label><input id="quality" type="range" min="0.4" max="1" step="0.01" value="0.9" /></div>
+          </div>
+          <div class="row"><button class="btn" id="convert" type="button">Convert</button><button class="btn secondary" id="download" type="button">Download</button></div>
+        </>
+      )}
+      {slug === 'heic-to-jpg' && (
+        <>
+          <label for="quality">JPEG quality</label>
+          <input id="quality" type="range" min="0.5" max="1" step="0.01" value="0.9" />
+          <div class="row"><button class="btn" id="convert" type="button">Convert to JPG</button><button class="btn secondary" id="download" type="button">Download</button></div>
+        </>
+      )}
+      {slug === 'exif-viewer' && (
+        <>
+          <div id="exif-table"></div>
+          <div class="row"><button class="btn" id="strip" type="button">Strip metadata</button><button class="btn secondary" id="download" type="button">Download cleaned image</button></div>
+        </>
+      )}
+      {slug === 'merge-pdf' && (
+        <button class="btn" id="merge" type="button">Merge PDFs</button>
+      )}
+      {slug === 'split-pdf' && (
+        <>
+          <p class="help">Pages: <strong id="page-count">—</strong></p>
+          <label for="ranges">Page range</label>
+          <input id="ranges" type="text" placeholder="1-3,5,8-10" />
+          <div class="row">
+            <button class="btn" id="extract" type="button">Extract pages</button>
+            <button class="btn secondary" id="split-all" type="button">Split every page</button>
+          </div>
+        </>
+      )}
+      <p id="status" class="status"></p>
+    </div>
+  )}
+</div>
+<script>
+  import '../scripts/boot.ts';
+</script>

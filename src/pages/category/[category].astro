@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { CATEGORIES, TOOLS, toolsByCategory, type CategoryId } from '../../data/tools';
+
+export function getStaticPaths() {
+  return Object.keys(CATEGORIES).map((category) => ({ params: { category } }));
+}
+
+const category = Astro.params.category as CategoryId;
+const meta = CATEGORIES[category];
+if (!meta) throw new Error('Unknown category');
+const tools = toolsByCategory(category);
+const extra = category === 'converters'
+  ? TOOLS.filter((tool) => ['yaml-json', 'csv-json', 'unix-timestamp', 'base64', 'temperature-converter', 'heic-to-jpg', 'image-format-converter'].includes(tool.slug))
+  : tools;
+---
+<BaseLayout title={meta.title} description={meta.description} canonicalPath={`/category/${category}`}>
+  <section class="wrap hero">
+    <div class="kicker">Category</div>
+    <h1>{meta.name}</h1>
+    <p class="lede">{meta.description}</p>
+    <div class="grid">
+      {extra.map((tool) => (
+        <a class="tool-card" href={`/tools/${tool.slug}`}>
+          <strong>{tool.name}</strong>
+          <span>{tool.short}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

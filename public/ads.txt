@@ -1,0 +1,4 @@
+# ads.txt for FreeToolsHub
+# Google AdSense is not enabled yet. After a publisher account is approved,
+# replace this comment with:
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0

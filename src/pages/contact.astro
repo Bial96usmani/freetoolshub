@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+<BaseLayout title="Contact" description="Contact FreeToolsHub about a tool, a bug, or a privacy question." canonicalPath="/contact">
+  <article class="narrow prose hero">
+    <h1>Contact</h1>
+    <p>FreeToolsHub does not yet have a custom domain or a public mailbox. That is intentional while the site is hosted on a free pages.dev address.</p>
+    {SITE.githubUrl ? (
+      <p>Please open an issue on the project repository: <a href={SITE.githubUrl}>{SITE.githubUrl}</a></p>
+    ) : (
+      <p>Once the public source repository is available, the contact route will be listed here. Until then, use the repository link in the project notes after it is published.</p>
+    )}
+    <p>Please do not send passwords, identity documents, or other sensitive files by email. The tools are designed so those files can stay on your device.</p>
+  </article>
+</BaseLayout>
