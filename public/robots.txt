@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://freetoolshub.pages.dev/sitemap-index.xml
+Sitemap: https://freetoolshub-442.pages.dev/sitemap-index.xml

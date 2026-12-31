@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   site: 'https://freetoolshub-442.pages.dev',
-  trailingSlash: 'never',
+  trailingSlash: 'always',
   integrations: [sitemap()],
   compressHTML: true,
   build: {

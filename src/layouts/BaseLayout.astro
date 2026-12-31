@@ -13,7 +13,8 @@ interface Props {
 }
 
 const { title, description, canonicalPath = Astro.url.pathname, jsonLd } = Astro.props;
-const canonical = new URL(canonicalPath.replace(/\/$/, '') || '/', SITE.url).href.replace(/\/$/, '') || SITE.url;
+const normalizedPath = canonicalPath === '/' ? '/' : `${canonicalPath.replace(/\/$/, '')}/`;
+const canonical = new URL(normalizedPath, SITE.url).href;
 ---
 <!doctype html>
 <html lang="en">

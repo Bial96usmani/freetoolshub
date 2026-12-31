@@ -1,17 +1,30 @@
 # FreeToolsHub — Project Status
 
-**Last updated:** 2026-01-01 04:31 (UTC+5)
+**Last updated:** 2026-01-01 04:35 (UTC+5)
 
 ## Live site (verified)
 
 | Item | Value |
 |------|--------|
 | **Production URL** | https://freetoolshub-442.pages.dev |
-| **HTTP check** | `200 OK` on `/` (verified after deploy) |
+| **HTTP check** | `200 OK` on `/` (curl verified after this redeploy) |
 | **Cloudflare project** | `freetoolshub` (account `37d146266b5f4e2de8d65cb313d75828`) |
 | **Pages subdomain** | Cloudflare assigned `freetoolshub-442` (not bare `freetoolshub.pages.dev`) |
+| **Production deployment id** | `85569e3f-d367-4568-bf2a-1a930b146262` |
+| **Deployment URL** | https://85569e3f.freetoolshub-442.pages.dev |
+| **Environment** | `production` |
+| **robots.txt** | `Sitemap: https://freetoolshub-442.pages.dev/sitemap-index.xml` |
 
 `astro.config.mjs` and `src/data/site.ts` use `https://freetoolshub-442.pages.dev` so canonicals and sitemap match the live host.
+
+### Post-redeploy HTTP checks (2026-01-01 04:35 UTC+5)
+
+| URL | Result |
+|-----|--------|
+| https://freetoolshub-442.pages.dev/ | `200 OK`; homepage contains FreeToolsHub |
+| https://freetoolshub-442.pages.dev/robots.txt | `200 OK`; Sitemap host is `freetoolshub-442.pages.dev` |
+| https://freetoolshub-442.pages.dev/tools/json-formatter/ | `200 OK`; JSON Formatter page |
+| https://freetoolshub-442.pages.dev/sitemap-index.xml | `200 OK`; points at `sitemap-0.xml` on the same host |
 
 ## Build & QA
 
@@ -42,11 +55,44 @@
 
 ## Deployment
 
-### What was done
+### Redeploy result (this run)
+
+Production redeploy succeeded on the existing free Cloudflare Pages project. Live `robots.txt` now uses the assigned Pages host.
+
+### Cloudflare resource log
+
+**Already existed before this run (not created now):**
+
+- Pages project `freetoolshub`
+- Account `37d146266b5f4e2de8d65cb313d75828`
+- Assigned subdomain `freetoolshub-442.pages.dev`
+- Prior production deployments, including `b6504d87-0cc2-4e3c-bb8d-d113ad1131b0`
+- Direct Upload assets for the current `dist/` (113 files; local hashes matched `.pages-manifest.json`)
+
+**Created or modified in this run:**
+
+- New production deployment `85569e3f-d367-4568-bf2a-1a930b146262` on Pages project `freetoolshub`
+- Environment: `production`
+- Deployment URL: https://85569e3f.freetoolshub-442.pages.dev
+- Canonical production alias remains https://freetoolshub-442.pages.dev
+- Attached current `dist/_headers` and `dist/_redirects` with the Direct Upload manifest
+
+**Not changed in this run:**
+
+- DNS records
+- Billing / account settings
+- Custom domains (none added; bare `freetoolshub.pages.dev` was not requested)
+- Workers
+- Paid products or paid resources
+- AdSense
+- Pages project creation (existing `freetoolshub` reused)
+- Asset re-upload (113 current hashes already present)
+
+### What was done earlier
 
 1. Cloudflare Pages project **created** via authenticated Cloudflare plugin API.
 2. `dist/` uploaded with `scripts/pages-direct-upload.mjs` + upload JWT from API.
-3. Production deployment created via Cloudflare plugin API (`scripts/gen-mcp-deploy.mjs` helper).
+3. Earlier production deployments created via Cloudflare plugin API.
 
 ### Wrangler (optional, for future deploys)
 
@@ -75,3 +121,4 @@ Or: `npx wrangler pages deploy dist --project-name freetoolshub` after token/log
 - 2026-01-01 — Full site built (20 tools), tests green
 - 2026-01-01 — Cloudflare project + production deploy; live URL verified
 - 2026-01-01 — `PROJECT_STATUS.md`, `README.md`, git init, QA scripts added
+- 2026-01-01 — Production redeploy `85569e3f-d367-4568-bf2a-1a930b146262`; live robots sitemap host verified

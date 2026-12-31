@@ -45,8 +45,20 @@ for (const c of categories) {
     errors++;
   }
 }
-if (!fs.existsSync(path.join(root, 'robots.txt'))) errors++;
-if (!fs.existsSync(path.join(root, 'sitemap-index.xml'))) errors++;
+if (!fs.existsSync(path.join(root, 'robots.txt'))) {
+  console.error('MISSING robots.txt');
+  errors++;
+} else {
+  const robots = fs.readFileSync(path.join(root, 'robots.txt'), 'utf8');
+  if (!robots.includes('Sitemap: https://freetoolshub-442.pages.dev/sitemap-index.xml')) {
+    console.error('robots.txt sitemap host mismatch');
+    errors++;
+  }
+}
+if (!fs.existsSync(path.join(root, 'sitemap-index.xml'))) {
+  console.error('MISSING sitemap-index.xml');
+  errors++;
+}
 
 if (errors) {
   console.error(`${errors} dist check error(s)`);
