@@ -61,7 +61,7 @@ npx wrangler pages deploy dist --project-name freetoolshub
 
 Public repository: [https://github.com/Bial96usmani/freetoolshub](https://github.com/Bial96usmani/freetoolshub)
 
-`master` is pushed to `origin`. `githubUrl` in `src/data/site.ts` is set to that repository URL. Rebuild and redeploy the Cloudflare Pages project `freetoolshub` so the live contact page can show the repo link.
+`master` is pushed to `origin`. `githubUrl` in `src/data/site.ts` is set to that repository URL. The live contact page on https://freetoolshub-442.pages.dev/contact/ shows the repo link.
 
 ## Search Console and Bing (manual)
 
