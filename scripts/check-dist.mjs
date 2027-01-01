@@ -63,12 +63,12 @@ if (!fs.existsSync(path.join(root, 'robots.txt'))) {
   errors++;
 } else {
   const robots = fs.readFileSync(path.join(root, 'robots.txt'), 'utf8');
-  if (!robots.includes('Sitemap: https://freetoolshub-442.pages.dev/sitemap.xml')) {
-    console.error('robots.txt missing sitemap.xml');
-    errors++;
-  }
-  if (!robots.includes('Sitemap: https://freetoolshub-442.pages.dev/sitemap-index.xml')) {
-    console.error('robots.txt sitemap host mismatch');
+  const sitemapLines = robots
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => /^Sitemap:/i.test(line));
+  if (sitemapLines.length !== 1 || sitemapLines[0] !== 'Sitemap: https://freetoolshub-442.pages.dev/sitemap.xml') {
+    console.error('robots.txt must advertise only sitemap.xml', sitemapLines);
     errors++;
   }
 }
