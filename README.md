@@ -71,9 +71,11 @@ Do not treat this as already submitted. Add a **URL-prefix** property for:
 
 Then submit this sitemap:
 
-`https://freetoolshub-442.pages.dev/sitemap-index.xml`
+`https://freetoolshub-442.pages.dev/sitemap.xml`
 
-- Google: https://search.google.com/search-console → Add property → URL prefix → verify → Sitemaps → submit `sitemap-index.xml`
+`sitemap-index.xml` remains available at `https://freetoolshub-442.pages.dev/sitemap-index.xml`.
+
+- Google: https://search.google.com/search-console → Add property → URL prefix → verify → Sitemaps → submit `sitemap.xml`
 - Bing: https://www.bing.com/webmasters → Add site → verify (or import from Search Console) → Sitemaps → submit the same sitemap URL
 
 ## Google AdSense

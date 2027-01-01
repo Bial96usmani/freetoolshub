@@ -63,6 +63,10 @@ if (!fs.existsSync(path.join(root, 'robots.txt'))) {
   errors++;
 } else {
   const robots = fs.readFileSync(path.join(root, 'robots.txt'), 'utf8');
+  if (!robots.includes('Sitemap: https://freetoolshub-442.pages.dev/sitemap.xml')) {
+    console.error('robots.txt missing sitemap.xml');
+    errors++;
+  }
   if (!robots.includes('Sitemap: https://freetoolshub-442.pages.dev/sitemap-index.xml')) {
     console.error('robots.txt sitemap host mismatch');
     errors++;
@@ -71,6 +75,36 @@ if (!fs.existsSync(path.join(root, 'robots.txt'))) {
 if (!fs.existsSync(path.join(root, 'sitemap-index.xml'))) {
   console.error('MISSING sitemap-index.xml');
   errors++;
+}
+if (!fs.existsSync(path.join(root, 'sitemap-0.xml'))) {
+  console.error('MISSING sitemap-0.xml');
+  errors++;
+}
+const sitemapXmlPath = path.join(root, 'sitemap.xml');
+if (!fs.existsSync(sitemapXmlPath)) {
+  console.error('MISSING sitemap.xml');
+  errors++;
+} else {
+  const sitemapXml = fs.readFileSync(sitemapXmlPath, 'utf8');
+  if (!sitemapXml.includes('xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"')) {
+    console.error('sitemap.xml missing sitemap namespace');
+    errors++;
+  }
+  if (sitemapXml.includes('<sitemapindex')) {
+    console.error('sitemap.xml must be a urlset, not a sitemap index');
+    errors++;
+  }
+  const locs = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+  if (locs.length !== 34) {
+    console.error('sitemap.xml URL count', locs.length);
+    errors++;
+  }
+  for (const loc of locs) {
+    if (!loc.startsWith('https://freetoolshub-442.pages.dev')) {
+      console.error('sitemap.xml unexpected host', loc);
+      errors++;
+    }
+  }
 }
 
 const notFound = path.join(root, '404.html');
