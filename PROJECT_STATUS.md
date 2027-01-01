@@ -1,6 +1,6 @@
 # FreeToolsHub — Project Status
 
-**Last updated:** 2026-01-01 04:45 (UTC+5)
+**Last updated:** 2026-01-01 05:05 (UTC+5)
 
 ## Live site (verified)
 
@@ -11,7 +11,7 @@
 | **Pages subdomain** | Cloudflare assigned `freetoolshub-442` |
 | **Latest verified production deployment** | `85569e3f-d367-4568-bf2a-1a930b146262` |
 | **robots.txt** | `Sitemap: https://freetoolshub-442.pages.dev/sitemap-index.xml` |
-| **This run redeploy** | Not needed — no tool-source or `githubUrl` change |
+| **This run redeploy** | Not done — `githubUrl` was set locally after the GitHub repo was created; live Pages still needs a rebuild and redeploy |
 
 ## Functional tests — all 20 tools (2026-01-01)
 
@@ -87,50 +87,24 @@ All requested URLs used trailing slashes where applicable.
 
 | Item | Status |
 |------|--------|
-| Git | `master` at `02aa1ea` |
+| Git | `master` at `0907f78` |
 | Local git identity | `viziblexonline` / `viziblexonline@users.noreply.github.com` (repo-local) |
-| GitHub CLI | Installed this run (`gh` 2.108.0) |
-| GitHub auth | **Missing** — `gh auth status`: not logged into any GitHub hosts; no remotes; `GH_TOKEN` / `GITHUB_TOKEN` unset |
-| GitHub remote | **Not created** — stopped at auth as required |
-| `githubUrl` in `site.ts` | Empty until a real repo URL exists |
+| GitHub CLI | Installed (`gh` 2.108.0), used via `C:\Program Files\GitHub CLI\gh.exe` |
+| GitHub auth | Logged in as `Bial96usmani` (HTTPS, `repo` scope) |
+| GitHub remote | `origin` → `https://github.com/Bial96usmani/freetoolshub.git` |
+| GitHub repository | **PUBLIC** — confirmed by `gh repo view --json url,name,visibility`: name `freetoolshub`, url `https://github.com/Bial96usmani/freetoolshub`, visibility `PUBLIC` |
+| Push | `master` pushed; local `HEAD` and `origin/master` both `0907f78` |
+| `githubUrl` in `site.ts` | `https://github.com/Bial96usmani/freetoolshub` (local file change; not committed) |
 
 Untracked leftover (do not commit): `.pages-manifest.deploy.json`.
 
-Local files from this verification run that are not yet on `master`: tests, QA script, `.gitignore`, `package.json`, this status file, `README.md`. They were not committed because no tool bug-fix commit was required and GitHub push could not proceed without auth.
+Local `githubUrl`, `README.md`, and this status file were updated after the real repo URL existed. They were left uncommitted because this run was not asked to commit.
 
-## GitHub — exact remaining steps (auth missing)
+## GitHub
 
-Do **not** invent a repository URL. After you sign in, create the public repo and push `master`.
+Public repo: [https://github.com/Bial96usmani/freetoolshub](https://github.com/Bial96usmani/freetoolshub)
 
-1. Open a terminal in `C:\Users\fattani computer\Documents\FreeToolsHub`.
-2. Sign in (browser):
-
-```powershell
-gh auth login --hostname github.com --git-protocol https --web
-gh auth status
-```
-
-3. Create a public repo named `freetoolshub` if available, otherwise the closest available name, and push existing `master` (no force-push):
-
-```powershell
-gh repo create freetoolshub --public --source=. --remote=origin --push
-```
-
-If that name is taken:
-
-```powershell
-gh repo create freetoolshub-site --public --source=. --remote=origin --push
-```
-
-Or create it in the browser at https://github.com/new (Public, no README/license so history stays linear), then:
-
-```powershell
-git remote add origin https://github.com/<your-github-username>/<actual-repo-name>.git
-git push -u origin master
-```
-
-4. Confirm the real URL with `gh repo view --json url -q .url` or by opening the GitHub page.
-5. Only after that URL is real: set `githubUrl` in `src/data/site.ts`, run `npm run build`, and redeploy the existing Cloudflare Pages project `freetoolshub`.
+Auth, repo create, and `master` push are done. Remaining for the live site: commit the local `githubUrl`/docs updates if you want them on `master`, then `npm run build` and redeploy the existing Cloudflare Pages project `freetoolshub` so the contact page can show the repo link.
 
 ## Search Console and Bing — instructions only (not submitted)
 
@@ -164,9 +138,9 @@ Sitemap URL: `https://freetoolshub-442.pages.dev/sitemap-index.xml`
 
 ## Remaining manual actions
 
-1. **GitHub auth + repo:** follow the exact commands above. Then set `githubUrl`, rebuild, redeploy Pages project `freetoolshub`.
+1. **Rebuild and redeploy:** `githubUrl` is set locally to `https://github.com/Bial96usmani/freetoolshub`. Commit if you want that on GitHub, then `npm run build` and redeploy Pages project `freetoolshub` so the live contact page shows the repo link.
 2. **Search Console / Bing:** follow the sitemap instructions above. Do this yourself; this run did not submit.
-3. **Optional:** commit the local QA/docs updates after you decide they should go on `master`.
+3. **Optional:** commit the local `githubUrl`/docs updates after you decide they should go on `master`, then push.
 4. **AdSense:** only after you approve.
 5. **Custom domain / bare `freetoolshub.pages.dev`:** not changed this run.
 
@@ -176,3 +150,4 @@ Sitemap URL: `https://freetoolshub-442.pages.dev/sitemap-index.xml`
 - 2026-01-01 — Cloudflare project + production deploy; live URL verified
 - 2026-01-01 — Production redeploy `85569e3f-d367-4568-bf2a-1a930b146262`; live robots sitemap host verified
 - 2026-01-01 — All 20 tools functionally tested, including real HEIC conversion and EXIF strip; production HTTP 200s recorded; GitHub CLI installed; GitHub create/push blocked on missing auth; Search Console/Bing instructions written, not submitted
+- 2026-01-01 — GitHub CLI authenticated as `Bial96usmani`; public repo `https://github.com/Bial96usmani/freetoolshub` created; `master` at `0907f78` pushed; `githubUrl` set locally; live Pages not redeployed this step; Search Console/Bing/AdSense/Cloudflare DNS not touched

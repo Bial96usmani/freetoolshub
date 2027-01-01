@@ -59,15 +59,9 @@ npx wrangler pages deploy dist --project-name freetoolshub
 
 ## GitHub
 
-GitHub CLI is installed on the launch machine, but no GitHub login is present yet. After you authenticate, create the public repo and push `master`. Do not invent a URL.
+Public repository: [https://github.com/Bial96usmani/freetoolshub](https://github.com/Bial96usmani/freetoolshub)
 
-```powershell
-gh auth login --hostname github.com --git-protocol https --web
-gh auth status
-gh repo create freetoolshub --public --source=. --remote=origin --push
-```
-
-If the name `freetoolshub` is taken, use the closest available name. Then set `githubUrl` in `src/data/site.ts` only after the real repository URL exists, rebuild, and redeploy.
+`master` is pushed to `origin`. `githubUrl` in `src/data/site.ts` is set to that repository URL. Rebuild and redeploy the Cloudflare Pages project `freetoolshub` so the live contact page can show the repo link.
 
 ## Search Console and Bing (manual)
 

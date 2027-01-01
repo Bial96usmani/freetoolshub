@@ -7,7 +7,7 @@ export const SITE = {
   locale: 'en',
   adsEnabled: false,
   contactEmail: '',
-  githubUrl: '',
+  githubUrl: 'https://github.com/Bial96usmani/freetoolshub',
 } as const;
 
 export const NAV = [
