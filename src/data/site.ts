@@ -11,10 +11,10 @@ export const SITE = {
 } as const;
 
 export const NAV = [
-  { href: '/tools', label: 'All tools' },
-  { href: '/category/image', label: 'Image' },
-  { href: '/category/pdf', label: 'PDF' },
-  { href: '/category/text', label: 'Text' },
-  { href: '/category/developer', label: 'Developer' },
-  { href: '/category/converters', label: 'Converters' },
+  { href: '/tools/', label: 'All tools' },
+  { href: '/category/image/', label: 'Image' },
+  { href: '/category/pdf/', label: 'PDF' },
+  { href: '/category/text/', label: 'Text' },
+  { href: '/category/developer/', label: 'Developer' },
+  { href: '/category/converters/', label: 'Converters' },
 ] as const;

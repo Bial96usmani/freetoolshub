@@ -8,7 +8,7 @@ import { CATEGORIES, TOOLS } from '../../data/tools';
     <p class="lede">Twenty focused utilities. Each one runs in your browser and has its own instructions.</p>
     <div class="grid">
       {TOOLS.map((tool) => (
-        <a class="tool-card" href={`/tools/${tool.slug}`}>
+        <a class="tool-card" href={`/tools/${tool.slug}/`}>
           <div class="chip">{CATEGORIES[tool.category].name}</div>
           <strong>{tool.name}</strong>
           <span>{tool.short}</span>

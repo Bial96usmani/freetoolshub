@@ -10,9 +10,10 @@ interface Props {
   description: string;
   canonicalPath?: string;
   jsonLd?: unknown;
+  robots?: string;
 }
 
-const { title, description, canonicalPath = Astro.url.pathname, jsonLd } = Astro.props;
+const { title, description, canonicalPath = Astro.url.pathname, jsonLd, robots } = Astro.props;
 const normalizedPath = canonicalPath === '/' ? '/' : `${canonicalPath.replace(/\/$/, '')}/`;
 const canonical = new URL(normalizedPath, SITE.url).href;
 ---
@@ -26,7 +27,7 @@ const canonical = new URL(normalizedPath, SITE.url).href;
     <script is:inline src="/theme.js"></script>
     <script is:inline async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1884528157180544"
      crossorigin="anonymous"></script>
-    <Seo title={title} description={description} canonical={canonical} jsonLd={jsonLd} />
+    <Seo title={title} description={description} canonical={canonical} jsonLd={jsonLd} robots={robots} />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

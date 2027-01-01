@@ -21,7 +21,7 @@ const extra = category === 'converters'
     <p class="lede">{meta.description}</p>
     <div class="grid">
       {extra.map((tool) => (
-        <a class="tool-card" href={`/tools/${tool.slug}`}>
+        <a class="tool-card" href={`/tools/${tool.slug}/`}>
           <strong>{tool.name}</strong>
           <span>{tool.short}</span>
         </a>

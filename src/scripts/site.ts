@@ -41,10 +41,10 @@ function render(query: string) {
     ? hits
         .map(
           (tool) =>
-            `<a href="/tools/${tool.slug}"><strong>${tool.name}</strong><br><span>${tool.short}</span></a>`,
+            `<a href="/tools/${tool.slug}/"><strong>${tool.name}</strong><br><span>${tool.short}</span></a>`,
         )
         .join('')
-    : '<a href="/tools">No exact match. Browse all tools</a>';
+    : '<a href="/tools/">No exact match. Browse all tools</a>';
   results.classList.add('open');
 }
 

@@ -26,8 +26,21 @@ for (const slug of slugs) {
     console.error('NO H1', slug);
     errors++;
   }
-  if (!html.includes('rel="canonical"')) {
+  const canonical = `rel="canonical" href="https://freetoolshub-442.pages.dev/tools/${slug}/"`;
+  if (!html.includes(canonical)) {
     console.error('NO CANONICAL', slug);
+    errors++;
+  }
+  if (!html.includes('<title>')) {
+    console.error('NO TITLE', slug);
+    errors++;
+  }
+  if (/noindex/i.test(html)) {
+    console.error('NOINDEX', slug);
+    errors++;
+  }
+  if (!html.includes('application/ld+json')) {
+    console.error('NO JSON-LD', slug);
     errors++;
   }
 }
@@ -59,6 +72,42 @@ if (!fs.existsSync(path.join(root, 'sitemap-index.xml'))) {
   console.error('MISSING sitemap-index.xml');
   errors++;
 }
+
+const notFound = path.join(root, '404.html');
+if (!fs.existsSync(notFound)) {
+  console.error('MISSING 404.html');
+  errors++;
+} else {
+  const html = fs.readFileSync(notFound, 'utf8');
+  if (!/name="robots" content="noindex, follow"/.test(html)) {
+    console.error('404 missing noindex');
+    errors++;
+  }
+}
+
+const titles = new Map();
+function walkHtml(dir) {
+  for (const name of fs.readdirSync(dir)) {
+    const abs = path.join(dir, name);
+    if (fs.statSync(abs).isDirectory()) {
+      if (name === '_astro') continue;
+      walkHtml(abs);
+      continue;
+    }
+    if (!name.endsWith('.html')) continue;
+    const html = fs.readFileSync(abs, 'utf8');
+    const title = html.match(/<title>([^<]*)<\/title>/)?.[1];
+    if (!title) continue;
+    const rel = path.relative(root, abs);
+    if (titles.has(title)) {
+      console.error('DUPLICATE TITLE', title, titles.get(title), rel);
+      errors++;
+    } else {
+      titles.set(title, rel);
+    }
+  }
+}
+walkHtml(root);
 
 if (errors) {
   console.error(`${errors} dist check error(s)`);

@@ -5,13 +5,15 @@ interface Props {
   canonical: string;
   type?: string;
   jsonLd?: unknown;
+  robots?: string;
 }
 
-const { title, description, canonical, type = 'website', jsonLd } = Astro.props;
+const { title, description, canonical, type = 'website', jsonLd, robots } = Astro.props;
 const fullTitle = title.includes('FreeToolsHub') ? title : `${title} · FreeToolsHub`;
 ---
 <title>{fullTitle}</title>
 <meta name="description" content={description} />
+{robots && <meta name="robots" content={robots} />}
 <link rel="canonical" href={canonical} />
 <meta property="og:title" content={fullTitle} />
 <meta property="og:description" content={description} />
